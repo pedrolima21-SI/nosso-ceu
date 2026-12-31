@@ -308,7 +308,7 @@
         }
         ctx.globalAlpha=1;ctx.shadowBlur=0;drawShootingStar(now);
         if(now-fireworksAt>900){fireworksAt=now;fogo(Math.random()*W,H*(.15+Math.random()*.38));}
-        if(elapsed>12000&&!pedidoShown){pedidoShown=true;const pedido=document.getElementById('pedido');pedido.showModal();document.getElementById('simBtn').focus();}
+        if(elapsed>12000&&!pedidoShown){pedidoShown=true;const pedido=document.getElementById('pedido');openDialog(pedido);document.getElementById('simBtn').focus();}
       }
       sparks=sparks.filter(s=>s.life>0);
       for(const s of sparks){s.x+=s.vx;s.y+=s.vy;s.vy+=.018;s.vx*=.987;s.life-=.014;ctx.globalAlpha=Math.max(0,s.life);ctx.fillStyle=s.color;ctx.fillRect(s.x,s.y,2,2);}
@@ -354,6 +354,8 @@
     }
 
     const simBtn=document.getElementById('simBtn');
+    function openDialog(dialog){if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
+    function closeDialog(dialog){if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open');}
     simBtn.addEventListener('click',()=>{
       for(const [px,py] of [[.5,.28],[.24,.38],[.76,.38],[.34,.2],[.66,.2]])fogo(W*px,H*py);
       simBtn.hidden=true;
@@ -367,10 +369,10 @@
     document.querySelectorAll('.photo-card').forEach(button=>button.addEventListener('click',()=>{
       lightboxImage.src=button.dataset.full;lightboxImage.alt=button.querySelector('img').alt;
       document.getElementById('photoDialogTitle').textContent=button.dataset.caption;
-      photoDialog.showModal();
+      openDialog(photoDialog);
     }));
-    document.getElementById('closePhoto').addEventListener('click',()=>photoDialog.close());
-    photoDialog.addEventListener('click',event=>{if(event.target===photoDialog)photoDialog.close();});
+    document.getElementById('closePhoto').addEventListener('click',()=>closeDialog(photoDialog));
+    photoDialog.addEventListener('click',event=>{if(event.target===photoDialog)closeDialog(photoDialog);});
     const wishForm=document.getElementById('wishForm'),wishInput=document.getElementById('desejo'),wishStatus=document.getElementById('wishStatus');
     try{const saved=localStorage.getItem('nosso-ceu-primeiro-desejo-2027');if(saved){wishInput.value=saved;wishStatus.textContent='Seu desejo continua brilhando neste aparelho.';}}catch(_error){}
     wishForm.addEventListener('submit',event=>{
