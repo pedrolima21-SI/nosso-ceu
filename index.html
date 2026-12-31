@@ -165,7 +165,8 @@
       'Fica aqui comigo até a meia-noite.'
     ];
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const monthNames = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+    const monthNames = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+    const monthShortNames = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
     const timeline = document.getElementById('timeline');
     const timelineStatus = document.getElementById('memoriaStatus');
     const motifStatus = document.getElementById('motivo');
@@ -191,7 +192,7 @@
         button.textContent = '★';
         button.style.left = `${xPct}%`;
         button.style.top = `${yPct}%`;
-        button.dataset.month = memory.dia ? `${String(memory.dia).padStart(2,'0')} ${monthNames[month]}` : monthNames[month];
+        button.dataset.month = memory.dia ? `${String(memory.dia).padStart(2,'0')} ${monthShortNames[month]}` : monthShortNames[month];
         button.setAttribute('aria-pressed','false');
         button.setAttribute('aria-label',`${memory.dia ? `${memory.dia} de ${monthNames[month]}` : `Lembrança ${index+1} de dezembro`}${memory.destaque ? ', origem da nossa história' : ''}. Revelar lembrança.`);
         button.addEventListener('click', () => {
