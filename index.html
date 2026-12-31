@@ -268,6 +268,8 @@
     requestAnimationFrame(draw);
     addEventListener('pointerdown',event=>{if(fim&&!event.target.closest('button,input'))firework(event.clientX,event.clientY);},{passive:true});
 
+    const soundToggle=document.getElementById('soundToggle');
+    let audioEnabled=false,audioContext=null;
     function renderClock() {
       const remain=Math.max(0,alvo-Date.now()),seconds=Math.ceil(remain/1000),pad=n=>String(n).padStart(2,'0');
       document.getElementById('tempo').textContent=`${pad(seconds/3600|0)}:${pad((seconds%3600)/60|0)}:${pad(seconds%60)}`;
@@ -277,8 +279,6 @@
     buildMemoryStars();renderClock();setInterval(renderClock,1000);
 
     // Pequeno sino Web Audio. Se o navegador bloquear ou não oferecer áudio, a experiência fica silenciosa.
-    const soundToggle=document.getElementById('soundToggle');
-    let audioEnabled=false,audioContext=null;
     soundToggle.addEventListener('click',()=>{
       audioEnabled=!audioEnabled;soundToggle.setAttribute('aria-pressed',String(audioEnabled));
       soundToggle.textContent=audioEnabled?'Som: ligado':'Som: desligado';
