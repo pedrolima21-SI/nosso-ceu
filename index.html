@@ -122,8 +122,8 @@
           <span>Em pixel art</span>
         </button>
       </div>
-      <p class="pergunta" id="perguntaText">Você quer ser minha namorada?</p>
-      <button id="simBtn" type="button">Sim, quero ❤️</button>
+      <p class="pergunta" id="perguntaText">Você topa atravessar 2027 comigo, mesmo começando longe?</p>
+      <button id="simBtn" type="button">Topo, com certeza ❤️</button>
       <p id="pedidoResponse" aria-live="polite"></p>
       <section id="wishPanel" aria-labelledby="wishTitle">
         <label id="wishTitle" for="desejo">Qual é o seu primeiro desejo de 2027?</label>
@@ -230,7 +230,9 @@
       layers = [
         Array.from({length:62},()=>({x:Math.random()*W,y:Math.random()*H,r:.55+Math.random()*.45,alpha:.2+Math.random()*.26,speed:.00055,phase:Math.random()*6.28})),
         Array.from({length:38},()=>({x:Math.random()*W,y:Math.random()*H,r:.7+Math.random()*.65,alpha:.22+Math.random()*.34,speed:.0009,phase:Math.random()*6.28})),
-        Array.from({length:20},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*.7,alpha:.3+Math.random()*.35,speed:.0013,phase:Math.random()*6.28}))
+        Array.from({length:20},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*.7,alpha:.3+Math.random()*.35,speed:.0013,phase:Math.random()*6.28})),
+        // Dez vaga-lumes: poucos pontos, movimento suave e posições simples para cada frame.
+        Array.from({length:10},()=>({x:Math.random()*W,y:Math.random()*H,r:1.3+Math.random()*.8,phase:Math.random()*6.28,speed:.00018+Math.random()*.00012,swayX:5+Math.random()*9,swayY:6+Math.random()*10,blinkSpeed:.00022+Math.random()*.00018,blinkPhase:Math.random()*6.28}))
       ];
       forms = [];
       if (allMemoriesRead) heartTargets = heartPoints();
@@ -289,6 +291,14 @@
     function draw(now) {
       ctx.clearRect(0,0,W,H);
       for(let layer=0;layer<layers.length;layer++) for(const star of layers[layer]){
+        if(layer===3){
+          const px=reduceMotion?star.x:star.x+Math.sin(now*star.speed+star.phase)*star.swayX;
+          const py=reduceMotion?star.y:star.y+Math.sin(now*star.speed*.73+star.phase)*star.swayY;
+          ctx.globalAlpha=reduceMotion?.55:.2+.65*(.5+.5*Math.sin(now*star.blinkSpeed+star.blinkPhase));
+          ctx.fillStyle='#ffe6a8';ctx.shadowColor='#ffe6a8';ctx.shadowBlur=reduceMotion?0:star.r*4.5;
+          ctx.beginPath();ctx.arc(px,py,star.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+          continue;
+        }
         const twinkle=reduceMotion?1:.72+.28*Math.sin(now*star.speed+star.phase);
         ctx.globalAlpha=star.alpha*twinkle;ctx.fillStyle=layer===2?'#ffe6b6':'#e2eaff';ctx.fillRect(star.x,star.y,star.r,star.r);
       }
@@ -361,7 +371,7 @@
       for(const [px,py] of [[.5,.28],[.24,.38],[.76,.38],[.34,.2],[.66,.2]])fogo(W*px,H*py);
       simBtn.hidden=true;
       document.getElementById('perguntaText').hidden=true;
-      document.getElementById('pedidoResponse').textContent='Então que 2027 seja o primeiro ano inteiro em que seu coração já é meu, mesmo de longe.';
+      document.getElementById('pedidoResponse').textContent='Então que 2027 seja o ano em que a distância vira história pra contar, e não mais nosso presente.';
       document.getElementById('wishPanel').classList.add('visible');
       playBell();
       document.getElementById('desejo').focus();
