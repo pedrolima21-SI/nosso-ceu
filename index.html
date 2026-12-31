@@ -1,212 +1,317 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
-<title>Nosso céu</title>
-<style>
-:root{color-scheme:dark;--ink:#f7f5ff;--gold:#f7d99b;--rose:#ff9ab9;--line:rgba(255,255,255,.16);--glass:rgba(11,17,43,.58)}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;min-height:100%;overflow-x:hidden;background:#080b1c;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
-body{background:radial-gradient(ellipse at 50% 62%,#17234a 0,#101733 34%,#080b1c 76%)}
-body::before{content:"";position:fixed;z-index:0;inset:auto -20% -24% -20%;height:58vh;pointer-events:none;background:radial-gradient(ellipse at 23% 80%,rgba(77,148,190,.22),transparent 44%),radial-gradient(ellipse at 70% 72%,rgba(174,80,144,.18),transparent 47%),linear-gradient(180deg,transparent,rgba(37,58,100,.24));filter:blur(22px);animation:aurora 14s ease-in-out infinite alternate}
-body::after{content:"";position:fixed;z-index:0;inset:auto 0 0;height:20vh;pointer-events:none;opacity:.5;background:linear-gradient(180deg,transparent,rgba(4,7,18,.9)),repeating-linear-gradient(90deg,transparent 0 5.5%,rgba(5,9,22,.95) 5.5% 8%,transparent 8% 10%);clip-path:polygon(0 48%,7% 48%,7% 22%,12% 22%,12% 40%,18% 40%,18% 12%,23% 12%,23% 50%,29% 50%,29% 29%,35% 29%,35% 44%,42% 44%,42% 5%,48% 5%,48% 35%,54% 35%,54% 18%,60% 18%,60% 50%,67% 50%,67% 28%,72% 28%,72% 43%,78% 43%,78% 10%,84% 10%,84% 46%,90% 46%,90% 24%,95% 24%,95% 48%,100% 48%,100% 100%,0 100%)}
-canvas{position:fixed;z-index:1;inset:0;width:100%;height:100%;pointer-events:none}
-main{position:relative;z-index:2;width:min(100%,1040px);min-height:100vh;min-height:100svh;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(34px,7vh,76px);text-align:center;padding:clamp(30px,6vh,64px) 22px 30px}
-h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(2rem,6.2vw,4.2rem);line-height:1.16;letter-spacing:-.045em;max-width:19ch;text-wrap:balance;text-shadow:0 8px 34px rgba(0,0,0,.28)}
-h1::before{content:"PEDRO  ×  XAYANNE     ·     RÉVEILLON 2027";display:block;margin:0 0 18px;color:#bdc8e4;font:600 clamp(.58rem,1.4vw,.72rem)/1.4 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.22em}
-main>div.antes:not(#jogo){position:relative;isolation:isolate;overflow:hidden;width:min(100%,660px);padding:clamp(24px,5vw,42px) clamp(20px,5vw,52px);border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(30,42,78,.78),var(--glass) 62%,rgba(43,25,62,.54));box-shadow:0 25px 90px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-main>div.antes:not(#jogo)::before{content:"2027";position:absolute;z-index:-1;left:50%;top:50%;transform:translate(-50%,-58%);color:rgba(255,255,255,.045);font:700 clamp(7rem,27vw,14rem)/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.09em;white-space:nowrap;pointer-events:none}
-main>div.antes:not(#jogo)::after{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,225,177,.75),rgba(255,154,185,.55),transparent)}
-#tempo{position:relative;font:500 clamp(2.6rem,11vw,5.6rem)/1.04 Inter,ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.075em;color:var(--gold);margin:0 0 14px;text-shadow:0 0 34px rgba(247,217,155,.16)}
-p{line-height:1.7}
-#frase{min-height:1.7em;max-width:34ch;margin:0 auto;color:#d9e0f0;font:400 clamp(.92rem,2.6vw,1.08rem)/1.65 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em}
-#jogo{position:fixed;z-index:4;inset:0;pointer-events:none}
-#motivo{position:fixed;z-index:5;left:50%;top:auto;bottom:clamp(22px,5vh,46px);transform:translateX(-50%);width:max-content;max-width:calc(100% - 36px);padding:11px 17px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(10,15,35,.72);color:#f0d9b5;font:500 .8rem/1.45 Inter,ui-sans-serif,system-ui,sans-serif;box-shadow:0 10px 35px rgba(0,0,0,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-#carta{display:none;width:min(100%,720px);max-height:calc(100svh - 40px);overflow:auto;margin:0;padding:clamp(26px,5.5vw,52px);border:1px solid rgba(247,217,155,.34);border-radius:28px;background:linear-gradient(145deg,rgba(28,38,71,.9),rgba(11,16,38,.84));box-shadow:0 30px 100px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.1);animation:surge 1.2s .25s both;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-#carta h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;color:var(--gold);font-size:clamp(1.7rem,5.5vw,2.6rem);line-height:1.2;letter-spacing:-.035em;margin-bottom:24px}
-#carta p{max-width:58ch;margin:0 auto 17px;color:#edf0fa;font-size:clamp(1rem,2.6vw,1.13rem);line-height:1.8}
-#carta p:last-child{margin-top:24px;color:#ffd7e4;font-weight:600;letter-spacing:.04em}
-.fim main{min-height:100vh;min-height:100svh;justify-content:center;padding:20px}
-.fim .antes{display:none}
-.fim #carta{display:block}
-.estrela{position:fixed;z-index:1;display:grid;place-items:center;width:48px;height:48px;margin:-24px;border:1px solid rgba(255,238,203,.28);border-radius:50%;background:rgba(255,238,203,.08);color:#ffe2aa;font-size:22px;cursor:pointer;pointer-events:auto;text-shadow:0 0 16px #ffd58a;box-shadow:0 0 28px rgba(255,213,138,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:pisca 2.6s ease-in-out infinite alternate;transition:background .2s ease,border-color .2s ease,transform .2s ease}
-.estrela:hover,.estrela:focus-visible{outline:2px solid var(--gold);outline-offset:3px;background:rgba(255,226,170,.2);transform:scale(1.12)}
-.estrela.lida{border-color:rgba(255,154,185,.68);background:rgba(255,122,162,.2);color:var(--rose);text-shadow:0 0 18px var(--rose);animation:none}
-@keyframes pisca{from{opacity:.62}to{opacity:1}}
-@keyframes aurora{from{transform:translateX(-3%) scale(1);opacity:.7}to{transform:translateX(4%) scale(1.08);opacity:1}}
-@keyframes surge{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
-@media(max-width:520px){main{gap:clamp(32px,7vh,60px);padding:34px 18px 24px}h1{font-size:clamp(1.9rem,8.5vw,2.6rem);line-height:1.2;max-width:18ch}h1::before{margin-bottom:15px;font-size:.58rem;letter-spacing:.16em}main>div.antes:not(#jogo){width:100%;padding:25px 16px 24px;border-radius:23px}#tempo{font-size:clamp(2.5rem,12vw,3.65rem)}#frase{font-size:.94rem}#motivo{bottom:22px;padding:10px 14px;font-size:.76rem}.estrela{width:44px;height:44px;margin:-22px;font-size:20px}#carta{border-radius:24px;padding:27px 21px}.fim main{padding:18px}.fim #carta{max-height:calc(100svh - 36px)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#080b1c">
+  <meta name="description" content="Um céu de memórias de 2026 para atravessar a distância e receber 2027 juntos, mesmo de longe.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nosso céu — Pedro &amp; Xayanne">
+  <meta property="og:description" content="Cada estrela guarda um pedaço do nosso 2026. Vem atravessar este céu comigo.">
+  <title>Nosso céu — Pedro &amp; Xayanne</title>
+  <link rel="icon" type="image/svg+xml" href="ceu-preview.svg">
+  <style>
+    :root{color-scheme:dark;--ink:#f7f5ff;--gold:#f7d99b;--rose:#ff9ab9;--line:rgba(255,255,255,.16);--glass:rgba(11,17,43,.66)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{width:100%;min-height:100%;overflow-x:hidden;background:#080b1c;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    body{min-height:100svh;background:radial-gradient(ellipse at 50% 62%,#17234a 0,#101733 34%,#080b1c 76%)}
+    body::before{content:"";position:fixed;z-index:0;inset:auto -20% -24% -20%;height:58vh;pointer-events:none;background:radial-gradient(ellipse at 23% 80%,rgba(77,148,190,.22),transparent 44%),radial-gradient(ellipse at 70% 72%,rgba(174,80,144,.18),transparent 47%),linear-gradient(180deg,transparent,rgba(37,58,100,.24));filter:blur(22px);animation:aurora 18s ease-in-out infinite alternate}
+    body::after{content:"";position:fixed;z-index:0;inset:auto 0 0;height:20vh;pointer-events:none;opacity:.5;background:linear-gradient(180deg,transparent,rgba(4,7,18,.9)),repeating-linear-gradient(90deg,transparent 0 5.5%,rgba(5,9,22,.95) 5.5% 8%,transparent 8% 10%);clip-path:polygon(0 48%,7% 48%,7% 22%,12% 22%,12% 40%,18% 40%,18% 12%,23% 12%,23% 50%,29% 50%,29% 29%,35% 29%,35% 44%,42% 44%,42% 5%,48% 5%,48% 35%,54% 35%,54% 18%,60% 18%,60% 50%,67% 50%,67% 28%,72% 28%,72% 43%,78% 43%,78% 10%,84% 10%,84% 46%,90% 46%,90% 24%,95% 24%,95% 48%,100% 48%,100% 100%,0 100%)}
+    #ceu{position:fixed;z-index:1;inset:0;width:100%;height:100%;pointer-events:none}
+    main{position:relative;z-index:2;width:min(100%,980px);min-height:100svh;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,5vh,48px);text-align:center;padding:clamp(34px,6vh,64px) 22px 36px}
+    h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2rem,6.2vw,4.2rem);line-height:1.13;letter-spacing:-.045em;max-width:19ch;text-wrap:balance;text-shadow:0 8px 34px rgba(0,0,0,.28)}
+    .eyebrow{display:block;margin-bottom:17px;color:#bdc8e4;font:600 clamp(.58rem,1.4vw,.72rem)/1.4 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+    .panel{position:relative;isolation:isolate;overflow:hidden;width:min(100%,700px);padding:clamp(22px,4vw,36px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,rgba(30,42,78,.78),var(--glass) 62%,rgba(43,25,62,.6));box-shadow:0 25px 90px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+    .panel::before{content:"2027";position:absolute;z-index:-1;left:50%;top:50%;transform:translate(-50%,-58%);color:rgba(255,255,255,.045);font:700 clamp(7rem,27vw,14rem)/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.09em;white-space:nowrap;pointer-events:none}
+    .panel::after{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,225,177,.75),rgba(255,154,185,.55),transparent)}
+    #tempo{position:relative;font:500 clamp(2.6rem,11vw,5.2rem)/1.04 Inter,ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.075em;color:var(--gold);margin:0 0 10px;text-shadow:0 0 34px rgba(247,217,155,.16)}
+    #frase{min-height:1.7em;margin:0 auto 22px;color:#d9e0f0;font:400 clamp(.92rem,2.6vw,1.08rem)/1.65 Inter,ui-sans-serif,system-ui,sans-serif}
+    .timeline-label{color:#bdc8e4;font-size:.73rem;letter-spacing:.13em;text-transform:uppercase}
+    #timeline{position:relative;min-height:120px;margin:12px 0 4px}
+    #timeline::before{content:"";position:absolute;left:5%;right:5%;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(247,217,155,.28),transparent)}
+    .memory-star{position:absolute;z-index:3;display:grid;place-items:center;width:48px;height:48px;margin:-24px;border:1px solid rgba(255,238,203,.32);border-radius:50%;background:rgba(255,238,203,.08);color:#ffe2aa;font-size:21px;cursor:pointer;pointer-events:auto;text-shadow:0 0 16px #ffd58a;box-shadow:0 0 28px rgba(255,213,138,.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .22s,border-color .22s,transform .22s}
+    .memory-star::after{content:attr(data-month);position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);color:#c8d1e6;font:500 .6rem/1.2 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.06em;white-space:nowrap;text-shadow:0 1px 8px #080b1c}
+    .memory-star:hover,.memory-star:focus-visible{outline:2px solid var(--gold);outline-offset:3px;background:rgba(255,226,170,.2);transform:scale(1.1)}
+    .memory-star[aria-pressed="true"]{border-color:rgba(255,154,185,.8);background:rgba(255,122,162,.22);color:var(--rose);text-shadow:0 0 18px var(--rose)}
+    .empty-note{max-width:48ch;margin:14px auto 0;color:#c6cee0;font-size:.84rem;line-height:1.6}
+    #memoriaStatus{min-height:1.5em;margin-top:12px;color:#f0d9b5;font-size:.9rem;line-height:1.5}
+    .sound-toggle,.wish-submit{min-height:44px;border:1px solid rgba(247,217,155,.38);border-radius:999px;padding:10px 16px;background:rgba(255,255,255,.06);color:#f8e4bd;font:600 .78rem/1.2 Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+    .sound-toggle:hover,.wish-submit:hover{background:rgba(247,217,155,.14);border-color:var(--gold)}
+    .sound-toggle:focus-visible,.wish-submit:focus-visible,#desejo:focus-visible{outline:3px solid #fff0c5;outline-offset:3px}
+    .sound-toggle{position:fixed;z-index:5;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));min-height:40px;padding:9px 13px;background:rgba(10,15,35,.74);backdrop-filter:blur(12px)}
+    #motivo{position:fixed;z-index:5;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 36px);padding:10px 15px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(10,15,35,.76);color:#f0d9b5;font-size:.78rem;line-height:1.45;box-shadow:0 10px 35px rgba(0,0,0,.22);backdrop-filter:blur(14px);text-align:center}
+    #carta{display:none;width:min(100%,720px);max-height:calc(100svh - 36px);overflow:auto;margin:0;padding:clamp(25px,5.5vw,48px);border:1px solid rgba(247,217,155,.34);border-radius:26px;background:linear-gradient(145deg,rgba(28,38,71,.94),rgba(11,16,38,.9));box-shadow:0 30px 100px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.1);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+    #carta h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:var(--gold);font-size:clamp(1.75rem,5.5vw,2.65rem);line-height:1.2;letter-spacing:-.035em;margin-bottom:20px}
+    #carta p{max-width:58ch;margin:0 auto 15px;color:#edf0fa;font-size:clamp(1rem,2.6vw,1.13rem);line-height:1.75}
+    #carta .signoff{margin-top:20px;color:#ffd7e4;font-weight:600;letter-spacing:.03em}
+    #wishPanel{display:none;margin:26px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+    #wishPanel.visible{display:block;animation:rise .7s both}
+    #wishPanel label{display:block;margin:0 auto 11px;color:var(--gold);font:400 1.35rem/1.3 Georgia,"Times New Roman",serif}
+    .wish-row{display:flex;gap:9px;max-width:540px;margin:auto}
+    #desejo{min-width:0;flex:1;min-height:46px;border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 13px;background:rgba(2,6,20,.45);color:#fff;font:inherit}
+    #desejo::placeholder{color:#b7bfd1}
+    #wishStatus{min-height:1.5em;margin:10px auto 0;color:#dce6f8;font-size:.85rem}
+    .fim main{min-height:100svh;justify-content:center;padding:22px}
+    .fim .antes{display:none}
+    .fim #carta{display:block}
+    @keyframes aurora{from{transform:translateX(-3%) scale(1);opacity:.7}to{transform:translateX(4%) scale(1.08);opacity:1}}
+    @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    @media(max-width:520px){main{gap:26px;padding:65px 16px 28px}h1{font-size:clamp(1.9rem,8.5vw,2.55rem);line-height:1.17;max-width:18ch}.eyebrow{max-width:28ch;margin:0 auto 14px;font-size:.57rem;letter-spacing:.15em}.panel{width:100%;padding:23px 14px 24px;border-radius:22px}#tempo{font-size:clamp(2.5rem,12vw,3.5rem)}#frase{font-size:.92rem;margin-bottom:20px}#timeline{min-height:108px}.memory-star{width:44px;height:44px;margin:-22px;font-size:19px}.memory-star::after{font-size:.56rem}.sound-toggle{font-size:.72rem;min-height:40px}#motivo{bottom:max(14px,env(safe-area-inset-bottom));font-size:.74rem;padding:9px 12px}#carta{border-radius:22px;padding:26px 19px}#carta p{line-height:1.68}.wish-row{flex-direction:column}.wish-submit{width:100%}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
 </head>
 <body>
-<canvas id="ceu" aria-hidden="true"></canvas>
-<main>
-  <h1 class="antes">Xayanne,<br>a gente está longe,<br>mas o céu é um só.</h1>
-  <div class="antes">
-    <div id="tempo">--:--:--</div>
-    <p id="frase"></p>
-  </div>
+  <canvas id="ceu" aria-hidden="true"></canvas>
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Ativar som suave">Som: desligado</button>
+  <main>
+    <h1 class="antes"><span class="eyebrow">Pedro × Xayanne · Réveillon 2027</span>Xayanne,<br>a gente está longe,<br>mas o céu é um só.</h1>
+    <section class="panel antes" aria-labelledby="timelineTitle">
+      <div id="tempo" role="timer" aria-live="polite">--:--:--</div>
+      <p id="frase">Cada estrela vai guardar um pedaço do nosso ano.</p>
+      <p class="timeline-label" id="timelineTitle">Nossa constelação de 2026</p>
+      <div id="timeline" aria-describedby="memoryHelp"></div>
+      <p class="empty-note" id="memoryHelp">As estrelas seguem a ordem dos meses. Toque em cada uma para revelar a lembrança e ligar os pontos.</p>
+      <p id="memoriaStatus" aria-live="polite">As memórias reais entram aqui quando você me enviar a lista.</p>
+    </section>
+    <article id="carta" aria-labelledby="cartaTitle">
+      <h2 id="cartaTitle">Feliz 2027, meu amor</h2>
+      <!-- EDITE A SUA CARTA AQUI: personalize com a sua mensagem. -->
+      <p>Este ano a meia-noite chegou com a gente em lugares diferentes. Mesmo assim, é em você que eu estou pensando agora.</p>
+      <p>Queria o seu abraço nesta virada. Como não posso, fiz este céu para você, para lembrar que nenhuma distância muda o que eu sinto.</p>
+      <p>Que 2027 traga muitos dias em que eu não precise de uma tela para estar perto de você.</p>
+      <p class="signoff">Eu te amo.<br>Pedro</p>
+      <section id="wishPanel" aria-labelledby="wishTitle">
+        <label id="wishTitle" for="desejo">Qual é o seu primeiro desejo de 2027?</label>
+        <form id="wishForm" class="wish-row">
+          <input id="desejo" name="desejo" maxlength="90" autocomplete="off" placeholder="Escreva seu desejo aqui…">
+          <button class="wish-submit" type="submit">Guardar no céu ✨</button>
+        </form>
+        <p id="wishStatus" aria-live="polite"></p>
+      </section>
+    </article>
+  </main>
+  <p id="motivo" aria-live="polite">Toque nas estrelas para ligar as nossas memórias ✨</p>
 
-  <div class="antes" id="jogo">
-    <p id="motivo" aria-live="polite">Toque nas estrelas enquanto espera ✨</p>
-  </div>
+  <script>
+    // EDITE AS MEMÓRIAS REAIS DE 2026 AQUI.
+    // Preencha uma lembrança por objeto: data aproximada (AAAA-MM-DD), título e texto.
+    // Exemplo de formato, sem uma lembrança inventada:
+    // { data: '2026-04-15', titulo: 'Um dia especial', texto: 'Conte aqui o que aconteceu.' }
+    // A posição horizontal de cada estrela é calculada pelo mês da data.
+    const memorias2026 = [];
 
-  <article id="carta">
-    <h2>Feliz 2027, meu amor</h2>
-    <!-- EDITE A SUA CARTA AQUI -->
-    <p>Este ano a meia-noite chegou com a gente em lugares diferentes. Mesmo assim, é em você que eu estou pensando agora.</p>
-    <p>Queria o seu abraço nesta virada. Como não posso, fiz este céu para você, para lembrar que nenhuma distância muda o que eu sinto.</p>
-    <p>Que 2027 traga muitos dias em que eu não precise de uma tela para estar perto de você.</p>
-    <p>Eu te amo.<br>Pedro</p>
-  </article>
-</main>
+    const teste = new URLSearchParams(location.search).has('teste');
+    const inicio = Date.now();
+    const alvo = teste ? inicio + 40000 : new Date(2027, 0, 1, 0, 0, 0).getTime();
+    const janela = teste ? 40000 : Math.max(alvo - inicio, 1);
+    const frases = [
+      'Cada estrela guarda um pedaço da nossa história.',
+      'Um ano inteiro de momentos que são só nossos.',
+      'Toque nas estrelas e ligue as lembranças.',
+      'Fica aqui comigo até a meia-noite.'
+    ];
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const monthNames = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+    const timeline = document.getElementById('timeline');
+    const timelineStatus = document.getElementById('memoriaStatus');
+    const motifStatus = document.getElementById('motivo');
+    const touched = [];
+    const links = [];
+    let allMemoriesRead = false;
 
-<script>
-// ?teste no final do link = contagem de 40 segundos
-const teste = location.search.includes('teste');
-const inicio = Date.now();
-// Meia-noite no relógio do celular de quem abrir
-const alvo = teste ? inicio + 40000 : new Date(2027,0,1,0,0,0).getTime();
-const janela = teste ? 40000 : Math.max(alvo - inicio, 1);
-
-const frases = [
-  'Aquelas duas luzes somos nós.',
-  'A cada segundo elas chegam mais perto.',
-  'Fica aqui comigo até a meia-noite.',
-  'Faz um pedido. O meu você já sabe.'
-];
-
-// EDITE OS MOTIVOS AQUI (um por estrela)
-const motivos = [
-  'Amo o seu sorriso.',
-  'Amo o jeito que você me faz sentir em casa.',
-  'Amo ouvir a sua voz no fim do dia.',
-  'Amo até a saudade, porque ela é de você.',
-  'Amo quem eu sou quando estou com você.',
-  'E quero te amar em 2027 inteiro.'
-];
-const lugares = [[10,20],[28,18],[72,18],[90,20],[76,77],[24,77]];
-let lidas = 0;
-motivos.forEach((m,i)=>{
-  const b = document.createElement('button');
-  b.className = 'estrela'; b.textContent = '★';
-  b.setAttribute('aria-label','Estrela '+(i+1));
-  b.style.left = lugares[i][0]+'%'; b.style.top = lugares[i][1]+'%';
-  b.onclick = () => {
-    if(!b.classList.contains('lida')){ b.classList.add('lida'); lidas++; }
-    document.getElementById('motivo').textContent =
-      m + (lidas===motivos.length ? ' ❤️ Você acendeu todas.' : '');
-  };
-  document.getElementById('jogo').appendChild(b);
-});
-
-// pontos que formam as palavras e o coração no final
-let pontos = [], formas = [];
-function amostra(desenho){
-  const o = document.createElement('canvas'); o.width = W; o.height = H;
-  const k = o.getContext('2d'); desenho(k);
-  const d = k.getImageData(0,0,o.width,o.height).data, r = [];
-  for(let py=0; py<o.height; py+=5) for(let px=0; px<o.width; px+=5)
-    if(d[(py*o.width+px)*4+3] > 128) r.push([px,py]);
-  return r.sort(()=>Math.random()-.5);
-}
-function palavra(txt){
-  return amostra(k=>{
-    k.font = 'bold 100px Georgia, serif';
-    const tam = Math.min(120, 100*W*.88/k.measureText(txt).width);
-    k.font = 'bold '+tam+'px Georgia, serif';
-    k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillText(txt, W/2, H*.25);
-  });
-}
-function coracao(){
-  return amostra(k=>{
-    const s = Math.min(W,H)/50; k.beginPath();
-    for(let i=0;i<=100;i++){
-      const a = i/100*6.283;
-      k.lineTo(W/2+16*Math.sin(a)**3*s, H*.25-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*s);
+    function stableY(index) {
+      const values = [.28,.72,.43,.82,.2,.58,.76,.34,.65,.23,.5,.8];
+      return values[index % values.length];
     }
-    k.fill();
-  });
-}
-
-const c = document.getElementById('ceu'), x = c.getContext('2d');
-let W, H, estrelas = [], faiscas = [], fim = false, fimEm = 0, ultimoFogo = 0;
-
-function medir(){
-  const d = Math.min(devicePixelRatio || 1, 2);
-  W = innerWidth; H = innerHeight;
-  c.width = W*d; c.height = H*d; x.setTransform(d,0,0,d,0,0);
-  estrelas = Array.from({length:140},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,f:Math.random()*6.28}));
-  formas = [];
-}
-addEventListener('resize', medir); medir();
-
-function luz(px,py,cor,r){
-  const g = x.createRadialGradient(px,py,0,px,py,r*7);
-  g.addColorStop(0,'#fff'); g.addColorStop(.15,cor); g.addColorStop(1,'transparent');
-  x.fillStyle = g; x.beginPath(); x.arc(px,py,r*7,0,6.28); x.fill();
-}
-
-function fogo(px,py){
-  const cor = ['#ffd58a','#ff7aa2','#9ad7ff','#c9a7ff','#fff4e6'][Math.random()*5|0];
-  for(let i=0;i<70;i++){
-    const a = Math.random()*6.28, v = Math.random()*3.2+.6;
-    faiscas.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,vida:1,cor});
-  }
-}
-addEventListener('pointerdown', e => { if(fim) fogo(e.clientX,e.clientY); });
-
-function relogio(){
-  const falta = Math.max(0, alvo - Date.now());
-  const s = Math.ceil(falta/1000);
-  const dois = n => String(n).padStart(2,'0');
-  document.getElementById('tempo').textContent =
-    dois(s/3600|0)+':'+dois((s%3600)/60|0)+':'+dois(s%60);
-  document.getElementById('frase').textContent =
-    frases[((Date.now()-inicio)/(teste?5000:8000)|0) % frases.length];
-  if(!falta && !fim){ fim = true; fimEm = Date.now(); document.body.classList.add('fim'); scrollTo(0,0); }
-}
-setInterval(relogio, 250); relogio();
-
-function desenhar(t){
-  x.clearRect(0,0,W,H);
-  for(const e of estrelas){
-    x.globalAlpha = .35 + .45*Math.abs(Math.sin(t/900+e.f));
-    x.fillStyle = '#fff'; x.fillRect(e.x,e.y,e.r,e.r);
-  }
-  x.globalAlpha = 1;
-  const p = Math.min(1, Math.max(0, 1-(alvo-Date.now())/janela));
-  if(!fim){
-    const dist = W*.38*(1-p) + 12, y = H*.3 + Math.sin(t/1100)*8;
-    luz(W/2-dist, y, '#ff7aa2', 5);
-    luz(W/2+dist, y+Math.sin(t/800)*6, '#9ad7ff', 5);
-  } else {
-    // as luzes escrevem TE AMO, o nome dela e um coração
-    if(!formas.length) formas = [palavra('TE AMO'), palavra('XAYANNE'), coracao()];
-    const alvos = formas[((Date.now()-fimEm)/4500|0) % formas.length];
-    while(pontos.length < alvos.length) pontos.push({x:Math.random()*W, y:Math.random()*H});
-    pontos.length = alvos.length;
-    x.fillStyle = '#ff9ab8';
-    for(let i=0;i<alvos.length;i++){
-      const q = pontos[i];
-      q.x += (alvos[i][0]-q.x)*.06; q.y += (alvos[i][1]-q.y)*.06;
-      x.beginPath(); x.arc(q.x, q.y, 2.2+Math.sin(t/300+i)*.6, 0, 6.28); x.fill();
+    function buildMemoryStars() {
+      if (!memorias2026.length) return;
+      document.getElementById('memoryHelp').textContent = 'Cada estrela fica na posição do mês da lembrança. Toque nelas em ordem para ligar os pontos e revelar a constelação.';
+      timelineStatus.textContent = 'Toque na primeira estrela para começar a constelação.';
+      const sorted = [...memorias2026].sort((a,b) => String(a.data).localeCompare(String(b.data)));
+      sorted.forEach((memory, index) => {
+        const date = new Date(`${memory.data}T12:00:00`);
+        const month = Number.isNaN(date.getTime()) ? index : date.getMonth();
+        const xPct = sorted.length === 1 ? 50 : 6 + month / 11 * 88;
+        const yPct = 18 + stableY(index) * 64;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'memory-star';
+        button.textContent = '★';
+        button.style.left = `${xPct}%`;
+        button.style.top = `${yPct}%`;
+        button.dataset.month = monthNames[month] || '2026';
+        button.setAttribute('aria-pressed','false');
+        button.setAttribute('aria-label',`${memory.titulo || `Memória ${index+1}`}, ${monthNames[month] || 'mês a definir'}. Revelar lembrança.`);
+        button.addEventListener('click', () => {
+          const rect=timeline.getBoundingClientRect();
+          revealMemory(button, memory, {x:rect.left+rect.width*xPct/100,y:rect.top+rect.height*yPct/100});
+        });
+        timeline.appendChild(button);
+      });
     }
-    if(t-ultimoFogo > 650){ ultimoFogo = t; fogo(Math.random()*W, Math.random()*H*.5); }
-  }
-  faiscas = faiscas.filter(f => f.vida > 0);
-  for(const f of faiscas){
-    f.x += f.vx; f.y += f.vy; f.vy += .025; f.vx *= .985; f.vida -= .013;
-    x.globalAlpha = Math.max(0,f.vida); x.fillStyle = f.cor;
-    x.beginPath(); x.arc(f.x,f.y,2,0,6.28); x.fill();
-  }
-  x.globalAlpha = 1;
-  requestAnimationFrame(desenhar);
-}
-requestAnimationFrame(desenhar);
-</script>
+    function revealMemory(button, memory, point) {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      const previous = touched[touched.length - 1];
+      button.setAttribute('aria-pressed','true');
+      touched.push(point);
+      if (previous) links.push({a:previous,b:point,started:performance.now()});
+      const label = memory.titulo ? `${memory.titulo}: ` : '';
+      timelineStatus.textContent = `${label}${memory.texto || 'Lembrança revelada.'}`;
+      motifStatus.textContent = `${touched.length} de ${memorias2026.length} estrelas ligadas`;
+      if (touched.length === memorias2026.length && memorias2026.length > 0) {
+        allMemoriesRead = true;
+        heartTargets = heartPoints();
+        timelineStatus.textContent += ' A constelação completa formou um coração.';
+      }
+      playBell();
+    }
+
+    // Canvas de alta densidade limitado a 1.5x para manter fluidez em celulares.
+    const canvas = document.getElementById('ceu');
+    const ctx = canvas.getContext('2d', {alpha:true});
+    let W=innerWidth,H=innerHeight,dpr=1, layers=[], particles=[], forms=[], formPoints=[], heartTargets=[], sparks=[], shooting=null, phase=-1, fireworksAt=0;
+    function resize() {
+      W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      layers = [
+        Array.from({length:62},()=>({x:Math.random()*W,y:Math.random()*H,r:.55+Math.random()*.45,alpha:.2+Math.random()*.26,speed:.00055,phase:Math.random()*6.28})),
+        Array.from({length:38},()=>({x:Math.random()*W,y:Math.random()*H,r:.7+Math.random()*.65,alpha:.22+Math.random()*.34,speed:.0009,phase:Math.random()*6.28})),
+        Array.from({length:20},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*.7,alpha:.3+Math.random()*.35,speed:.0013,phase:Math.random()*6.28}))
+      ];
+      forms = [];
+      if (allMemoriesRead) heartTargets = heartPoints();
+    }
+    addEventListener('resize',resize,{passive:true});
+    resize();
+    function sample(draw, step=5) {
+      const off = document.createElement('canvas'); off.width = Math.ceil(W); off.height = Math.ceil(H);
+      const c = off.getContext('2d'); draw(c);
+      const pixels = c.getImageData(0,0,off.width,off.height).data, result=[];
+      for(let y=0;y<off.height;y+=step) for(let x=0;x<off.width;x+=step) if(pixels[(y*off.width+x)*4+3]>128) result.push([x,y]);
+      return result;
+    }
+    function textPoints(text) {
+      return sample(c=>{
+        c.fillStyle='#fff'; c.textAlign='center'; c.textBaseline='middle';
+        let size=Math.min(W*.18,112); c.font=`700 ${size}px Georgia,serif`;
+        while(c.measureText(text).width>W*.86 && size>24){size-=2;c.font=`700 ${size}px Georgia,serif`;}
+        c.fillText(text,W/2,H*.42);
+      },4);
+    }
+    function heartPoints() {
+      const s=Math.min(W*.018,H*.018,8), cy=H*.42, result=[];
+      // Amostragem contínua (mesma ideia de sample()) para preservar o contorno do coração.
+      for(let i=0;i<180;i++){
+        const a=i/180*Math.PI*2;
+        result.push([W/2+16*Math.sin(a)**3*s,cy-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*s]);
+      }
+      return result;
+    }
+    function launchShootingStar(now) {
+      shooting={start:now,duration:reduceMotion?1:900,x:-W*.12,y:H*(.15+Math.random()*.28),length:Math.min(W*.38,190)};
+    }
+    function drawShootingStar(now) {
+      if(!shooting)return;
+      const p=Math.min(1,(now-shooting.start)/shooting.duration);
+      const x=W*(p*1.25-.12), y=shooting.y+H*.28*p, tail=shooting.length;
+      const g=ctx.createLinearGradient(x-tail,y-H*.06,x,y);
+      g.addColorStop(0,'rgba(255,220,155,0)');g.addColorStop(.72,'rgba(255,220,155,.68)');g.addColorStop(1,'rgba(255,255,255,1)');
+      ctx.strokeStyle=g;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-tail,y-H*.06);ctx.lineTo(x,y);ctx.stroke();
+      ctx.fillStyle='#fff8df';ctx.beginPath();ctx.arc(x,y,2.7,0,Math.PI*2);ctx.fill();
+      if(p>=1)shooting=null;
+    }
+    function firework(px,py) {
+      if(reduceMotion)return;
+      const color=['#ffd58a','#ff7aa2','#9ad7ff','#c9a7ff','#fff4e6'][Math.random()*5|0];
+      for(let i=0;i<44;i++){const a=Math.random()*Math.PI*2,v=.7+Math.random()*2.6;sparks.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,color});}
+    }
+    function drawConnections(now) {
+      for(const line of links){
+        const p=reduceMotion?1:Math.min(1,(now-line.started)/520);
+        ctx.strokeStyle='rgba(247,217,155,.83)';ctx.lineWidth=1.15;ctx.shadowColor='rgba(247,217,155,.45)';ctx.shadowBlur=7;
+        ctx.beginPath();ctx.moveTo(line.a.x,line.a.y);ctx.lineTo(line.a.x+(line.b.x-line.a.x)*p,line.a.y+(line.b.y-line.a.y)*p);ctx.stroke();ctx.shadowBlur=0;
+      }
+    }
+    function draw(now) {
+      ctx.clearRect(0,0,W,H);
+      for(let layer=0;layer<layers.length;layer++) for(const star of layers[layer]){
+        const twinkle=reduceMotion?1:.72+.28*Math.sin(now*star.speed+star.phase);
+        ctx.globalAlpha=star.alpha*twinkle;ctx.fillStyle=layer===2?'#ffe6b6':'#e2eaff';ctx.fillRect(star.x,star.y,star.r,star.r);
+      }
+      ctx.globalAlpha=1;drawConnections(now);
+      if(allMemoriesRead&&heartTargets.length){ctx.strokeStyle='rgba(255,202,219,.76)';ctx.lineWidth=1.6;ctx.shadowColor='rgba(255,154,185,.7)';ctx.shadowBlur=12;ctx.beginPath();heartTargets.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.stroke();ctx.shadowBlur=0;}
+      const elapsed=Date.now()-fimAt;
+      if(fim){
+        const nextPhase=Math.floor(elapsed/4000);
+        if(nextPhase!==phase){phase=nextPhase;launchShootingStar(now);if(phase>0)firework(W*.5,H*.35);}
+        if(forms.length!==3)forms=[textPoints('TE AMO'),textPoints('XAYANNE'),heartPoints()];
+        const targets=forms[phase%3];
+        while(formPoints.length<targets.length)formPoints.push({x:Math.random()*W,y:Math.random()*H});
+        formPoints.length=targets.length;ctx.fillStyle='#ffabc4';ctx.shadowColor='#ff8eae';ctx.shadowBlur=7;
+        for(let i=0;i<targets.length;i++){
+          const q=formPoints[i],target=targets[i],ease=reduceMotion?1:.065;
+          q.x+=(target[0]-q.x)*ease;q.y+=(target[1]-q.y)*ease;
+          ctx.globalAlpha=.65+.35*Math.abs(Math.sin(now/420+i));ctx.beginPath();ctx.arc(q.x,q.y,1.55,0,Math.PI*2);ctx.fill();
+        }
+        ctx.globalAlpha=1;ctx.shadowBlur=0;drawShootingStar(now);
+        if(now-fireworksAt>900){fireworksAt=now;firework(Math.random()*W,H*(.15+Math.random()*.38));}
+        if(elapsed>12000&&!wishShown){wishShown=true;document.getElementById('wishPanel').classList.add('visible');}
+      }
+      sparks=sparks.filter(s=>s.life>0);
+      for(const s of sparks){s.x+=s.vx;s.y+=s.vy;s.vy+=.018;s.vx*=.987;s.life-=.014;ctx.globalAlpha=Math.max(0,s.life);ctx.fillStyle=s.color;ctx.fillRect(s.x,s.y,2,2);}
+      ctx.globalAlpha=1;
+      requestAnimationFrame(draw);
+    }
+    let fim=false,fimAt=0,wishShown=false;
+    requestAnimationFrame(draw);
+    addEventListener('pointerdown',event=>{if(fim&&!event.target.closest('button,input'))firework(event.clientX,event.clientY);},{passive:true});
+
+    function renderClock() {
+      const remain=Math.max(0,alvo-Date.now()),seconds=Math.ceil(remain/1000),pad=n=>String(n).padStart(2,'0');
+      document.getElementById('tempo').textContent=`${pad(seconds/3600|0)}:${pad((seconds%3600)/60|0)}:${pad(seconds%60)}`;
+      document.getElementById('frase').textContent=frases[((Date.now()-inicio)/(teste?5000:8000)|0)%frases.length];
+      if(!remain&&!fim){fim=true;fimAt=Date.now();document.body.classList.add('fim');document.getElementById('soundToggle').hidden=false;scrollTo(0,0);playBell();}
+    }
+    buildMemoryStars();renderClock();setInterval(renderClock,1000);
+
+    // Pequeno sino Web Audio. Se o navegador bloquear ou não oferecer áudio, a experiência fica silenciosa.
+    const soundToggle=document.getElementById('soundToggle');
+    let audioEnabled=false,audioContext=null;
+    soundToggle.addEventListener('click',()=>{
+      audioEnabled=!audioEnabled;soundToggle.setAttribute('aria-pressed',String(audioEnabled));
+      soundToggle.textContent=audioEnabled?'Som: ligado':'Som: desligado';
+      soundToggle.setAttribute('aria-label',audioEnabled?'Desativar som suave':'Ativar som suave');
+      if(audioEnabled)playBell();
+      else if(audioContext&&audioContext.state==='running')audioContext.suspend().catch(()=>{});
+    });
+    function playBell(){
+      if(!audioEnabled)return;
+      try{
+        const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
+        audioContext ||= new AudioCtx();
+        if(audioContext.state==='suspended')audioContext.resume().catch(()=>{});
+        const now=audioContext.currentTime;
+        [880,1320].forEach((freq,index)=>{
+          const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+          osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,now);
+          gain.gain.exponentialRampToValueAtTime(index?.018:.026,now+.015);gain.gain.exponentialRampToValueAtTime(.0001,now+.8);
+          osc.connect(gain);gain.connect(audioContext.destination);osc.start(now);osc.stop(now+.82);
+        });
+      }catch(_error){/* Falha silenciosa: nada interrompe a homenagem. */}
+    }
+
+    const wishForm=document.getElementById('wishForm'),wishInput=document.getElementById('desejo'),wishStatus=document.getElementById('wishStatus');
+    try{const saved=localStorage.getItem('nosso-ceu-primeiro-desejo-2027');if(saved){wishInput.value=saved;wishStatus.textContent='Seu desejo continua brilhando neste aparelho.';}}catch(_error){}
+    wishForm.addEventListener('submit',event=>{
+      event.preventDefault();const wish=wishInput.value.trim();if(!wish){wishStatus.textContent='Escreva um desejo antes de guardar no céu.';wishInput.focus();return;}
+      try{localStorage.setItem('nosso-ceu-primeiro-desejo-2027',wish);}catch(_error){}
+      const star=document.createElement('span');star.textContent='✦';star.setAttribute('aria-hidden','true');
+      Object.assign(star.style,{position:'fixed',left:`${12+Math.random()*76}%`,top:`${18+Math.random()*52}%`,zIndex:'4',color:'#ffe6a8',fontSize:'30px',textShadow:'0 0 18px #ffd58a',pointerEvents:'none'});document.body.appendChild(star);
+      wishStatus.textContent='Seu desejo virou uma nova estrela neste céu.';playBell();
+    });
+  </script>
 </body>
 </html>
+
